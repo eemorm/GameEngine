@@ -31,3 +31,8 @@ I suddenly gained interest in niche and cool math things, so I decided to start 
 - I implemented this the same way as sine, but using the cosine McLaurin series. I got similar error.
 #### `inline float tan(float num)`
 - This is sin/cos, so I just returned the quotient of the two previous functions.
+
+### 12/5/26 - got a colored window working and everything installed! - about 0.75 hours
+*This journal - 12/6/26 - about 0.04 hours*
+
+I got a window working! I still don't fully understand it but I am working on it. Not much I can say; I got stuff implemented but I didn't necessarily build anything. It was more of a learning day.
