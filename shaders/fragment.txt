@@ -1,0 +1,8 @@
+#version 330 core // my pithy attempt at doing the same thing as above
+
+out vec4 FragColor;
+
+void main()
+{
+    FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);
+}

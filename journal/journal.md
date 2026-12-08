@@ -32,7 +32,12 @@ I suddenly gained interest in niche and cool math things, so I decided to start 
 #### `inline float tan(float num)`
 - This is sin/cos, so I just returned the quotient of the two previous functions.
 
-### 12/5/26 - got a colored window working and everything installed! - about 0.75 hours
+### 12/5/26 - got a colored window working and everything installed! - about 1.25 hours
 *This journal - 12/6/26 - about 0.04 hours*
 
 I got a window working! I still don't fully understand it but I am working on it. Not much I can say; I got stuff implemented but I didn't necessarily build anything. It was more of a learning day.
+
+### 12/6/26 - got a triangle - about 1.3 hours!
+*This journal - 12/7/26 - about 0.04 hours*
+
+I got a triangle working! I learned how to use shaders. Mostly a learning day as well. I did not write anything really "new".

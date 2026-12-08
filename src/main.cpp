@@ -2,6 +2,8 @@
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
 
+#include "Shader.hpp"
+
 // CPP Includes
 #include <iostream>
 
@@ -10,20 +12,6 @@ void processInput(GLFWwindow *window);
 
 int main() 
 {
-    const char *vertexShaderSource = "#version 330 core\n" // vertex shader?
-        "layout (location = 0) in vec3 aPos;\n" // set location of input variable, a vector3 named aPos
-        "void main()\n"
-        "{\n"
-        " gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n" // set gl_Position to the input vec3 and 1.0 for w
-        "}\0";
-
-    const char *fragmentShaderSource = "#version 330 core\n" // my pithy attempt at doing the same thing as above
-        "out vec4 FragColor;\n" 
-        "void main()\n"
-        "{\n"
-        "FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
-        "}\0";
-
     glfwInit(); // initialize glfw
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3); // this is setting the
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3); // glfw version to 3.3
@@ -70,38 +58,7 @@ int main()
         from LearnOpenGL
     */
 
-    unsigned int vertexShader; // id for vertex shader
-    vertexShader = glCreateShader(GL_VERTEX_SHADER); // create id for vertex shader
-    glShaderSource(vertexShader, 1, &vertexShaderSource, NULL); // copies vertices into the buffer
-    // take in vertexShader, take in 1 string as source code for the shader, take in the source code
-    glCompileShader(vertexShader);
-
-    // did this succeed? idk
-    int success;
-    char infoLog[512];
-    glGetShaderiv(vertexShader, GL_COMPILE_STATUS, &success);
-    if(!success)
-    {
-        glGetShaderInfoLog(vertexShader, 512, NULL, infoLog);
-        std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" <<
-        infoLog << std::endl;
-    }
-
-    // same but for fragment shader
-    unsigned int fragmentShader;
-    fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-    glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
-    glCompileShader(fragmentShader);
-    // fragment shader more like dragment shader
-
-    unsigned int shaderProgram; // create shader program to link the vertex and frag shaders
-    shaderProgram = glCreateProgram();
-    glAttachShader(shaderProgram, vertexShader);
-    glAttachShader(shaderProgram, fragmentShader);
-    glLinkProgram(shaderProgram); // is this the end
-    // when used it will be the shader program for all shader and rendering calls from now on
-    glDeleteShader(vertexShader); // bye bye
-    glDeleteShader(fragmentShader); // u kinda useless now
+    Shader shader("shaders/vertex.txt", "shaders/fragment.txt");
 
     unsigned int VAO; // vertex array object, makes it so we don't have to manually do these shaders each time?
     glGenVertexArrays(1, &VAO); // generate buffers
@@ -148,7 +105,8 @@ int main()
         glClear(GL_COLOR_BUFFER_BIT);
 
         // 2. use our shader program when we want to render an object
-        glUseProgram(shaderProgram);
+        shader.use();
+
         glBindVertexArray(VAO); // why do we do this again?
         // 3. now draw the object
         glDrawArrays(GL_TRIANGLES, 0, 3); // draw a triangle, start at index 0 for vertices, and draw 3 vertices

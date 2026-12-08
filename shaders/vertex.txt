@@ -1,0 +1,8 @@
+#version 330 core // vertex shader?
+
+layout (location = 0) in vec3 aPos; // set location of input variable, a vector3 named aPos
+
+void main()
+{
+    gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0); // set gl_Position to the input vec3 and 1.0 for w
+}
